@@ -51,3 +51,23 @@ bug_fixes/fix_validation.md.
 
 No manual tweaks beyond the AI suggestions were needed.
 The original buggy snippets remain unchanged.
+
+## Task 3 - Write Structured Bug Reports
+
+Formal debugging reports for all five bugs are
+documented in bug_reports.md.
+
+Each report includes:
+
+- Original file name
+- Bug summary
+- Root cause analysis
+- Resolution and AI-suggested correction
+- Manual adjustment details
+- Lessons learned
+
+The reports consolidate the findings from the original
+buggy snippets, AI debugging sessions, and validation
+of the corrected programs.
+
+The original and corrected source files remain unchanged.
