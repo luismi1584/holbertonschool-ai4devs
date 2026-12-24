@@ -71,3 +71,20 @@ buggy snippets, AI debugging sessions, and validation
 of the corrected programs.
 
 The original and corrected source files remain unchanged.
+
+## Task 4 - Reflect on AI-Assisted Debugging
+
+A structured reflection is documented in reflection.md.
+
+The reflection evaluates:
+
+- AI debugging strengths and weaknesses
+- Relative difficulty of the five bugs
+- Trust in AI-generated recommendations
+- Human judgment and independent verification
+- Debugging productivity
+- AI applications in real-world software engineering
+
+The project demonstrates the importance of combining
+AI assistance with systematic testing, critical thinking,
+and structured debugging documentation.
