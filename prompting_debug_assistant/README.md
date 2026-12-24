@@ -34,3 +34,20 @@ tested, and validation results are documented in
 bug_snippets/ai_debug_log.md.
 
 The original buggy snippets remain unchanged.
+
+## Task 2 - Validate and Fix Code
+
+The five AI-suggested corrections were implemented
+and saved as separate files in bug_fixes/.
+
+Validation included original inputs, boundary conditions,
+edge cases, and regression tests.
+
+All 21 test cases passed successfully.
+
+Test inputs, expected outputs, actual outputs, and
+manual adjustment details are documented in
+bug_fixes/fix_validation.md.
+
+No manual tweaks beyond the AI suggestions were needed.
+The original buggy snippets remain unchanged.
