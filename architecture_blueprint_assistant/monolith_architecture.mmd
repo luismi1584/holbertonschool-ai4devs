@@ -1,0 +1,133 @@
+flowchart TD
+    subgraph CLIENTS["Client Layer"]
+        RENTER["Renters"]
+        OWNER["Vehicle Owners"]
+        ADMIN["Administrators and Support"]
+        WEB["Bilingual Web Application"]
+        MOBILE["Future Mobile Applications"]
+    end
+
+    subgraph EDGE["Security and Entry Layer"]
+        PROXY["Reverse Proxy / HTTPS / Rate Limiting"]
+    end
+
+    subgraph MONOLITH["Modular Monolith - Single Backend Deployment"]
+        API["REST API and Request Routing"]
+
+        M01["M01 - Identity and Access"]
+        M02["M02 - Vehicle Management"]
+        M03["M03 - Search and Reservations"]
+        M04["M04 - Payments and Commissions"]
+        M05["M05 - Insurance and Compliance"]
+        M06["M06 - Rental Operations"]
+        M07["M07 - Communication and Trust"]
+        M08["M08 - Administration and Audit"]
+
+        DATA["Shared Data Access Layer"]
+        INTEGRATION["External Integration Adapters"]
+        JOBS["Background Job Handlers"]
+    end
+
+    subgraph STORAGE["Data and Storage Layer"]
+        DB[("PostgreSQL Central Database")]
+        OBJECTS[("Private Object Storage")]
+        QUEUE[("Optional Redis Queue and Cache")]
+        BACKUP["Encrypted Backups"]
+    end
+
+    subgraph EXTERNAL["External Providers"]
+        PAYMENT["Marketplace Payment Provider"]
+        IDENTITY["Identity Verification Provider"]
+        INSURANCE["Insurance Provider"]
+        MAPS["Mapping and Geolocation Provider"]
+        NOTIFY["Email / SMS / Push Provider"]
+    end
+
+    subgraph OPERATIONS["Operational Infrastructure"]
+        MONITOR["Monitoring and Alerting"]
+    end
+
+    RENTER --> WEB
+    OWNER --> WEB
+    ADMIN --> WEB
+
+    RENTER -.-> MOBILE
+    OWNER -.-> MOBILE
+
+    WEB -->|HTTPS| PROXY
+    MOBILE -.->|HTTPS| PROXY
+    PROXY --> API
+
+    API --> M01
+    API --> M02
+    API --> M03
+    API --> M04
+    API --> M05
+    API --> M06
+    API --> M07
+    API --> M08
+
+    M03 -->|Verify renter| M01
+    M03 -->|Check vehicle eligibility| M02
+    M03 -->|Validate coverage and contract| M05
+    M03 -->|Coordinate payment| M04
+
+    M06 -->|Update rental lifecycle| M03
+    M06 -->|Final charges| M04
+    M06 -->|Report incidents| M05
+
+    M07 -->|Verify completed rental| M03
+
+    M01 --> DATA
+    M02 --> DATA
+    M03 --> DATA
+    M04 --> DATA
+    M05 --> DATA
+    M06 --> DATA
+    M07 --> DATA
+    M08 --> DATA
+
+    DATA -->|Transactional access| DB
+    DATA -->|Authorized file access| OBJECTS
+
+    M01 --> INTEGRATION
+    M02 --> INTEGRATION
+    M03 --> INTEGRATION
+    M04 --> INTEGRATION
+    M05 --> INTEGRATION
+    M07 --> INTEGRATION
+
+    M04 --> JOBS
+    M07 --> JOBS
+    JOBS --> DATA
+    JOBS --> INTEGRATION
+    JOBS -.-> QUEUE
+
+    INTEGRATION -->|Secure API| PAYMENT
+    INTEGRATION -->|Secure API| IDENTITY
+    INTEGRATION -->|Secure API| INSURANCE
+    INTEGRATION -->|Secure API| MAPS
+    INTEGRATION -->|Secure API| NOTIFY
+
+    PAYMENT -->|Signed webhook| PROXY
+
+    DB --> BACKUP
+    OBJECTS --> BACKUP
+
+    API --> MONITOR
+    JOBS --> MONITOR
+    DB --> MONITOR
+
+    classDef client fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+    classDef edge fill:#fef3c7,stroke:#b45309,color:#78350f
+    classDef module fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef storage fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef external fill:#f3e8ff,stroke:#7e22ce,color:#581c87
+    classDef ops fill:#f1f5f9,stroke:#475569,color:#1e293b
+
+    class RENTER,OWNER,ADMIN,WEB,MOBILE client
+    class PROXY edge
+    class API,M01,M02,M03,M04,M05,M06,M07,M08,DATA,INTEGRATION,JOBS module
+    class DB,OBJECTS,QUEUE,BACKUP storage
+    class PAYMENT,IDENTITY,INSURANCE,MAPS,NOTIFY external
+    class MONITOR ops

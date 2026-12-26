@@ -74,3 +74,21 @@ remain subject to evaluation and approval.
 
 Commercial operation requires appropriate legal, regulatory,
 insurance, financial, and security validation.
+
+## Task 1 - Monolithic Architecture Design
+
+Files:
+
+- monolith_architecture.mmd
+- monolith_description.md
+
+Defines a modular monolithic architecture for CarShare Connect
+with eight internal business modules and a central database.
+
+The design preserves all twelve application feature groups
+and documents security, external integrations, reservation
+integrity, payment processing, insurance, Puerto Rico
+compliance considerations, scalability, and failure recovery.
+
+The proposed architecture and technology stack remain subject
+to comparison, validation, and approval.
