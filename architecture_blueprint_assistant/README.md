@@ -92,3 +92,42 @@ compliance considerations, scalability, and failure recovery.
 
 The proposed architecture and technology stack remain subject
 to comparison, validation, and approval.
+
+## Task 2 - Microservices Architecture Design
+
+Files:
+
+- microservices_architecture.mmd
+- microservices_description.md
+
+Defines eight independently deployable business services
+for the CarShare Connect marketplace.
+
+The architecture includes:
+
+- Eight service-owned databases.
+- An API Gateway.
+- Synchronous REST communication.
+- Asynchronous event-driven communication.
+- Distributed booking saga orchestration.
+- Transactional outbox and inbox patterns.
+- Persistent financial idempotency requirements.
+- Centralized monitoring and distributed tracing.
+- Puerto Rico compliance and operational considerations.
+
+The design preserves all twelve application feature groups
+and provides an alternative to the modular monolith.
+
+## Preliminary Architecture Recommendation
+
+The modular monolith is the preferred initial candidate
+for the commercial MVP because of its lower operational
+complexity and simpler transactional coordination.
+
+The eight logical business boundaries provide a foundation
+for selective service extraction as measured demand,
+team capacity, and operational requirements evolve.
+
+The recommendation remains subject to formal architecture
+review, implementation testing, business validation,
+insurance arrangements, and regulatory authorization.

@@ -1,0 +1,158 @@
+flowchart TD
+    subgraph CLIENTS["Client Layer"]
+        RENTER["Renters"]
+        OWNER["Vehicle Owners"]
+        ADMIN["Administrators and Support"]
+        WEB["Bilingual Web Application"]
+        MOBILE["Future Mobile Applications"]
+    end
+
+    subgraph EDGE["Security and Entry Layer"]
+        GATEWAY["API Gateway / HTTPS / Rate Limiting"]
+    end
+
+    subgraph SERVICES["Independently Deployable Microservices"]
+        S01["S01 - Identity and Access"]
+        S02["S02 - Vehicle Management"]
+        S03["S03 - Search and Reservations"]
+        S04["S04 - Payments and Commissions"]
+        S05["S05 - Insurance and Compliance"]
+        S06["S06 - Rental Operations"]
+        S07["S07 - Communication and Trust"]
+        S08["S08 - Administration and Audit"]
+    end
+
+    subgraph DATABASES["Service-Owned Databases"]
+        D01[("Identity Database")]
+        D02[("Vehicle Database")]
+        D03[("Reservation Database")]
+        D04[("Financial Database")]
+        D05[("Compliance Database")]
+        D06[("Rental Operations Database")]
+        D07[("Communication Database")]
+        D08[("Administration Database")]
+    end
+
+    subgraph MESSAGING["Asynchronous Communication"]
+        BROKER["Event Broker - RabbitMQ"]
+        DLQ["Dead Letter Queue"]
+    end
+
+    subgraph STORAGE["Supporting Storage"]
+        OBJECTS[("Private Object Storage")]
+        CACHE[("Optional Redis Cache")]
+        BACKUP["Encrypted Service Backups"]
+    end
+
+    subgraph EXTERNAL["External Providers"]
+        PAYMENT["Marketplace Payment Provider"]
+        IDENTITY["Identity Verification Provider"]
+        INSURANCE["Insurance Provider"]
+        MAPS["Mapping and Geolocation Provider"]
+        NOTIFY["Email / SMS / Push Provider"]
+    end
+
+    subgraph OPERATIONS["Operational Infrastructure"]
+        MONITOR["Centralized Logs and Metrics"]
+        TRACE["Distributed Tracing"]
+        ALERT["Monitoring and Alerting"]
+    end
+
+    RENTER --> WEB
+    OWNER --> WEB
+    ADMIN --> WEB
+
+    RENTER -.-> MOBILE
+    OWNER -.-> MOBILE
+
+    WEB -->|HTTPS| GATEWAY
+    MOBILE -.->|HTTPS| GATEWAY
+
+    GATEWAY --> S01
+    GATEWAY --> S02
+    GATEWAY --> S03
+    GATEWAY --> S04
+    GATEWAY --> S05
+    GATEWAY --> S06
+    GATEWAY --> S07
+    GATEWAY --> S08
+
+    S01 --> D01
+    S02 --> D02
+    S03 --> D03
+    S04 --> D04
+    S05 --> D05
+    S06 --> D06
+    S07 --> D07
+    S08 --> D08
+
+    S03 -->|Verify renter| S01
+    S03 -->|Validate vehicle eligibility| S02
+    S03 -->|Verify coverage and agreement| S05
+    S03 -->|Coordinate payment| S04
+
+    S06 -->|Validate rental status| S03
+    S06 -->|Report incident| S05
+
+    S07 -->|Verify completed rental| S03
+
+    S01 <-->|Identity events| BROKER
+    S02 <-->|Vehicle events| BROKER
+    S03 <-->|Reservation events| BROKER
+    S04 <-->|Payment events| BROKER
+    S05 <-->|Compliance events| BROKER
+    S06 <-->|Rental events| BROKER
+    S07 <-->|Communication events| BROKER
+    S08 <-->|Audit and policy events| BROKER
+
+    BROKER -->|Failed messages| DLQ
+
+    S01 -->|Restricted identity files| OBJECTS
+    S02 -->|Vehicle photographs| OBJECTS
+    S05 -->|Contracts and insurance records| OBJECTS
+    S06 -->|Inspection evidence| OBJECTS
+
+    S03 -.-> CACHE
+
+    S01 -->|Secure API| IDENTITY
+    S02 -->|Secure API| MAPS
+    S03 -->|Secure API| MAPS
+    S04 -->|Secure API| PAYMENT
+    S05 -->|Secure API| INSURANCE
+    S07 -->|Secure API| NOTIFY
+
+    PAYMENT -->|Signed webhook| GATEWAY
+
+    D01 --> BACKUP
+    D02 --> BACKUP
+    D03 --> BACKUP
+    D04 --> BACKUP
+    D05 --> BACKUP
+    D06 --> BACKUP
+    D07 --> BACKUP
+    D08 --> BACKUP
+    OBJECTS --> BACKUP
+
+    GATEWAY -.-> MONITOR
+    SERVICES -.-> MONITOR
+    SERVICES -.-> TRACE
+    BROKER -.-> MONITOR
+
+    MONITOR --> ALERT
+    TRACE --> ALERT
+
+    classDef client fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+    classDef edge fill:#fef3c7,stroke:#b45309,color:#78350f
+    classDef service fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef storage fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef event fill:#f3e8ff,stroke:#7e22ce,color:#581c87
+    classDef external fill:#ffedd5,stroke:#c2410c,color:#7c2d12
+    classDef ops fill:#f1f5f9,stroke:#475569,color:#1e293b
+
+    class RENTER,OWNER,ADMIN,WEB,MOBILE client
+    class GATEWAY edge
+    class S01,S02,S03,S04,S05,S06,S07,S08 service
+    class D01,D02,D03,D04,D05,D06,D07,D08,OBJECTS,CACHE,BACKUP storage
+    class BROKER,DLQ event
+    class PAYMENT,IDENTITY,INSURANCE,MAPS,NOTIFY external
+    class MONITOR,TRACE,ALERT ops
