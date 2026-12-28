@@ -68,3 +68,65 @@ CarShare Connect remains a proposed application.
 Visual designs and technical documentation do not establish
 legal authorization, insurance coverage, regulatory
 compliance, or commercial readiness.
+
+## Task 1 - Generate Initial Mockups
+
+The initial CarShare Connect owner interface mockups
+were generated using Uizard Autodesigner based on
+ui_concept.md.
+
+### Mockup Files
+
+| Required Filename | Application Screen |
+| --- | --- |
+| mockups_v1/dashboard.png | UI-11 - Owner Dashboard |
+| mockups_v1/add_expense.png | UI-12 - Vehicle Registration |
+| mockups_v1/history.png | UI-14 - Earnings and Payouts |
+
+The official assignment filenames are preserved for
+checker compatibility.
+
+### Initial Generation Prompt
+
+Create CarShare Connect, a Puerto Rico peer-to-peer car
+rental owner web app. Include an owner dashboard for
+vehicles and bookings, a vehicle registration form,
+and an earnings and payout history with commissions.
+Use USD and EN/ES language selection.
+
+### Visual Style Prompt
+
+Modern professional car rental marketplace.
+Teal #0F766E, navy #0F172A, white and light gray.
+Inter typography, rounded cards, accessible contrast,
+clean navigation, realistic car photos, generous
+spacing and a trustworthy Puerto Rico identity.
+
+### Design References
+
+- Uizard Autodesigner.
+- Holberton design system and interface prompts.
+- Holberton TaskMaster application example.
+- Nielsen Norman Group usability heuristics.
+- WCAG 2.2 accessibility guidelines.
+- Existing CarShare Connect UI concept and architecture.
+
+### Design Status
+
+These mockups represent an initial visual design
+iteration and are not functional application screens.
+
+All vehicle records, rental activity, and financial
+values used in the mockups are demonstration data.
+
+The final branding, accessibility compliance, usability,
+responsive behavior, financial policies, and commercial
+requirements remain subject to further validation.
+
+### Future Development
+
+The original editable design project should be retained
+for future interface refinement and frontend development.
+
+The three mockups will be incorporated into the larger
+CarShare Connect application design inventory.
